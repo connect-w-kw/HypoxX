@@ -482,6 +482,23 @@ mode-pill.active[data-label="Long Break"] {
     border-radius: 24px;
 }
 
+.pomo-dots {
+    display: flex;
+    margin-bottom: 28px;
+    gap: 8px;
+}
+
+.pomo-dot {
+    width: 10px;
+    height: 10px;
+    background: #cbd5e1;
+    border-radius: 50%;
+}
+
+.pomo-dot.filled {
+    background: #4f46e5;
+}
+
 .pomo-digits {
     line-height: 1;
     color: #0f172a;

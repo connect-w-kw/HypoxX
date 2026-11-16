@@ -193,25 +193,82 @@ document.addEventListener('DOMContentLoaded', () => {
 
     focusTabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-focustab');
-            const targetView = document.getElementById(targetId);
+            focusTabButtons.forEach(b => b.classList.remove('active'));
+            focusSubviews.forEach(v => v.classList.remove('active'));
 
-            console.log('Target ID:', targetId, '| Found element:', targetView);
-
-            if (targetView) {
-                focusTabButtons.forEach(b => b.classList.remove('active'));
-                focusSubviews.forEach(v => v.classList.remove('active'));
-
-                btn.classList.add('active');
-                targetView.classList.add('active');
-            } else {
-                console.error(`Could not find a subview container with id="${targetId}`);
-            }
+            btn.classList.add('active');
+            const targetView = document.getElementById(btn.getAttribute('data-focustab'));
+            if (targetView) targetView.classList.add('active');
         });
     });
+
+    const display = document.getElementById('pomo-timer-display');
+    const statusLabel = document.getElementById('pomo-status-label');
+    const startBtn = document.getElementById('pomo-start-btn');
+    const modePills = document.querySelectorAll('.mode-pill');
+
+    let countdownInterval = null;
+    let remainingSeconds = 1500;
+    let isRunning = false;
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds/60);
+        const secs = seconds % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function updateDisplay() {
+        display.textContent = formatTime(remainingSeconds);
+    }
+
+    modePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            modePills.forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+
+            clearInterval(countdownInterval);
+            isRunning = false;
+            startBtn.textContent = 'Start';
+            startBtn.classList.remove('running');
+            statusLabel.textContent = 'Ready';
+
+            remainingSeconds = parseInt(pill.getAttribute('data-time'), 10);
+            updateDisplay();
+        });
+    })
+
+    startBtn.addEventListener('click', () => {
+        if (isRunning) {
+            clearInterval(countdownInterval);
+            isRunning = false;
+            startBtn.textContent = 'Resume';
+            startBtn.classList.remove('running');
+            statusLabel.textContent = 'Paused';
+        } else {
+            isRunning = true;
+            startBtn.textContent = 'Pause';
+            startBtn.classList.add('running');
+            statusLabel.textContent = 'Focusing...';
+
+            countdownInterval = setInterval(() => {
+                if (remainingSeconds > 0) {
+                    remainingSeconds--;
+                    updateDisplay();
+                } else {
+                    clearInterval(countdownInterval);
+                    isRunning = false;
+                    startBtn.textContent = 'Start';
+                    startBtn.classList.remove('running');
+                    statusLabel.textContent = 'Session Complete!';
+
+                    const firstDot = document.querySelector('.pomo-dot:not(.filled)');
+                    if (firstDot) firstDot.classList.add('filled');
+                }
+            }, 1000);
+        }
+        updateDisplay();
+    });
 });
-
-
 
 // Year //
 const currentYear = new Date().getFullYear();

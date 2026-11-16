@@ -513,10 +513,12 @@
                             <p>Focus Score</p>
                         </div>
                     </header>
+
                     <div class="focus-tab-switcher">
                         <button class="focus-tab-btn active" data-focustab="tab-timer">Timer</button>
                         <button class="focus-tab-btn" data-focustab="tab-analytics">Analytics</button>
                     </div>
+
                     <div id="tab-timer" class="focus-subview active">
                         <div class="timer-mode-pills">
                             <button class="mode-pill active" data-time="1500" data-label="Focus">Focus</button>
@@ -525,7 +527,7 @@
                             <button class="mode-pill" data-time="900" data-label="Long Break">Long Break</button>
                         </div>
                         <div class="focus-layout-grid">
-                            <div class="focus-main-card">
+                            <div class="focus-card-main">
                                 <div class="pomo-dots">
                                     <span class="pomo-dot"></span>
                                     <span class="pomo-dot"></span>
@@ -536,15 +538,35 @@
                                 <h1 id="pomo-timer-display" class="pomo-digits">25:00</h1>
                                 <p class="pomo-status" id="pomo-status-label">Ready</p>
 
-                                <input type="text" id="focus-task-input" class="focus-tasl-input" placeholder="What are you working on?"/>
+                                <input type="text" id="focus-task-input" class="focus-task-input" placeholder="What are you working on?"/>
 
                                 <div class="focus-action-btn-row">
                                     <button id="pomo-start-btn" class="btn-pomo-start">Start</button>
                                 </div>
 
-                                <div class="timer-settings-link">
-                                    <button type="button" class="text-link-btn">Settings</button>
-                                </div>    
+                                <div class="timer-settings-toggle-row">
+                                    <button type="button" id="toggle-settings-btn" class="text-link-btn">Settings</button>
+                                </div>
+                                <div class="card timer-settings-panel" id="timer-settings-panel">
+                                    <div class="settings-header">
+                                        <h3>Timer Settings</h3>
+                                        <button type="button" id="close-settings-btn" class="close-link-btn">Close</button>
+                                    </div>
+                                    <div class="setting-slider-group">
+                                        <label for="set-focus">Focus Duration (min)</label>
+                                        <div class="slider-row">
+                                            <input type="range" id="set-focus" min="5" max="60" value="25"/>
+                                            <strong id="val-focus">25</strong>
+                                        </div>
+                                    </div>
+                                    <div class="setting-slider-group">
+                                        <label for="set-short">Short Break (min)</label>
+                                        <div class="slider-row">
+                                            <input type="range" id="set-short" min="1" max="30" value="5"/>
+                                            <strong id="val-short">5</strong>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             <aside class="focus-side-col">
